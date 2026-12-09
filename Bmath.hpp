@@ -18,7 +18,7 @@ namespace Bmath {
    so thanks Jérôme <3
 */
 
-inline double sqrt(double x) {
+constexpr double sqrt(double x) {
   //used steps to block infinite looping
   int steps = 0;
   if (x < 0) {
@@ -46,7 +46,7 @@ inline double sqrt(double x) {
   return result;
 }
 
-inline double pow(double x, int y) {
+constexpr double pow(double x, int y) {
   double result = 1.0;
   if (y >= 0) {
     for (int i = 0; i < y; ++i) {
@@ -61,14 +61,14 @@ inline double pow(double x, int y) {
   return result;
 }
 
-inline double abs(double x) {
+constexpr double abs(double x) {
   if (x < 0) {
     x = x * -1;
   }
   return x;
 }
 
-inline double round(double x) {
+constexpr double round(double x) {
   if (x >= 0) {
     x = x + 0.5;
   } else {
@@ -77,7 +77,7 @@ inline double round(double x) {
   return static_cast<long long>(x);
 }
 
-inline double ceil(double x) {
+constexpr double ceil(double x) {
   long long truncated = static_cast<long long>(x);
   if (x > 0 && x != truncated) {
     return truncated + 1;
@@ -85,7 +85,7 @@ inline double ceil(double x) {
   return truncated;
 }
 
-inline double floor(double x) {
+constexpr double floor(double x) {
   long long truncated = static_cast<long long>(x);
   if (x < 0 && x != truncated)
     return truncated - 1;
