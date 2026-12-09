@@ -1,4 +1,5 @@
 #pragma once
+#include <stdexcept>
 
 /*
   my basic math library
@@ -11,36 +12,6 @@
 
 namespace Bmath {
 
-struct MathError {
-  const char *errmessage;
-  const char *what() const { return errmessage; }
-};
-
-template <typename First, typename... Rest>
-auto add(First first, Rest... rest) {
-  return (first + ... + rest);
-}
-
-template <typename First, typename... Rest>
-auto subtract(First first, Rest... rest) {
-  return (first - ... - rest);
-}
-
-template <typename First, typename... Rest>
-auto divide(First first, Rest... rest) {
-  if (((rest == 0) || ...)) {
-    throw MathError{"you can't divide with 0"};
-  }
-  //Convert the argument to double to prevent integer division (you can also use static_cast)
-  double firstdouble = first;
-  return (firstdouble / ... / rest);
-}
-
-template <typename First, typename... Rest>
-auto multiply(First first, Rest... rest) {
-  return (first * ... * rest);
-}
-
 /* I took this code from
    https://stackoverflow.com/a/33299720
    from Jérôme(license: CC BY-Sa 3.0)
@@ -51,7 +22,7 @@ inline double sqrt(double x) {
   //used steps to block infinite looping
   int steps = 0;
   if (x < 0) {
-    throw MathError{"You cant squareroot a negative number"};
+    throw std::domain_error("Cannot take square root of a negative number");
   }
   if (x == 0)
     return 0;
